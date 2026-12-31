@@ -1,0 +1,3714 @@
+<!DOCTYPE html>
+<!--
+=============================================================================
+Project Title : Smart Parking Slot Finder (Professional "Blue Border" Theme, blue base boxes)
+Student Name  : Muhammad Sufyan Raza Khan
+Roll Number   : 25BSCS022
+Section / Batch: Section A (Batch 25)
+Course        : Data Structures & Algorithms Lab Project
+=============================================================================
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking Slot Finder | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+/* ==========================================================================
+   Smart Parking Slot Finder — "Blue Border" Professional Theme
+   Light SaaS dashboard theme. ONE blue accent + blue-tinted borders + neutrals.
+   No glows, no gradients, no glassmorphism, no neon.
+   ========================================================================== */
+
+/* ---------------------------- 1. Design tokens ---------------------------- */
+:root {
+  /* Surfaces */
+  --bg-app: #F6F7F9;
+  --bg-panel: #FFFFFF;
+  --bg-panel-raised: #FFFFFF;
+  --bg-input: #FFFFFF;
+  --bg-input-focus: #FFFFFF;
+  --bg-console: #111827;
+  --bg-modal-backdrop: rgba(17, 24, 39, 0.45);
+  --bg-tint: #F1F5F9;
+
+  /* Text */
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6B7280;
+  --text-placeholder: #9CA3AF;
+  --text-on-dark: #E5E7EB;
+  --text-console-dim: #9CA3AF;
+
+  /* Accent — the ONE hue family: blue */
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-active: #1E40AF;
+  --accent-soft: #EFF6FF;
+  --accent-border: #BFDBFE;
+
+  /* Semantic status (muted) */
+  --success: #047857;
+  --success-bg: #ECFDF5;
+  --success-border: #A7F3D0;
+  --danger: #DC2626;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
+  --warning: #B45309;
+  --warning-bg: #FFFBEB;
+  --warning-border: #FDE68A;
+  --info: #1D4ED8;
+  --info-bg: #EFF6FF;
+  --info-border: #BFDBFE;
+
+  /* Lines, shadows, radius */
+  --border: #BFDBFE;
+  --border-strong: #93C5FD;
+  --radius-card: 14px;
+  --radius-inner: 10px;
+  --radius-control: 9px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+  --shadow-hover: 0 4px 12px rgba(16, 24, 40, 0.10);
+  --shadow-modal: 0 20px 48px rgba(16, 24, 40, 0.22);
+  --ring-focus: 0 0 0 3px rgba(37, 99, 235, 0.18);
+
+  /* Spacing — 8px rhythm */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Type */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ---------------------------- 2. Base / reset ---------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-app);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  color: var(--text-primary);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: 21px; font-weight: 700; line-height: 1.25; }
+h2 { font-size: 19px; font-weight: 700; }
+h3 { font-size: 16px; font-weight: 700; line-height: 1.35; letter-spacing: 0; }
+h4 { font-size: 14.5px; font-weight: 600; line-height: 1.4; letter-spacing: 0; }
+
+p { margin: 0; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+input {
+  font-family: inherit;
+}
+
+img, svg { display: block; }
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-active);
+}
+
+/* Visible keyboard focus on every interactive element */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+  border-color: var(--accent);
+}
+
+/* ---------------------------- 3. App shell ------------------------------ */
+.app-wrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-5) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* ---------------------------- 4. Navbar --------------------------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* Plain rounded-square logo mark — accent glyph on soft tint, no halo */
+.brand-logo-glow {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-inner);
+  color: var(--accent);
+}
+
+.brand-logo-glow svg { width: 24px; height: 24px; }
+
+.brand-text { min-width: 0; }
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.live-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--success);
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  flex: 0 0 auto;
+}
+
+.brand-sub {
+  margin-top: var(--space-1);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.student-profile-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 8px 16px 8px 8px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  flex: 0 0 auto;
+}
+
+/* Plain initials medallion — soft tint, accent text, no glow */
+.avatar-glow {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex: 0 0 auto;
+}
+
+.student-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+}
+
+.student-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.student-creds {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.student-creds strong {
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+/* ------------------------- 5. Metrics ribbon ---------------------------- */
+.metrics-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+.metric-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: 20px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.metric-icon {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border);
+  background: var(--bg-tint);
+  color: #4B5563;
+}
+
+.metric-available .metric-icon {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success);
+}
+
+.metric-occupied .metric-icon {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+
+.metric-queue .metric-icon {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning);
+}
+
+.metric-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.metric-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.metric-value {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-sub {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Color-coded values — muted semantic hues only */
+.text-emerald { color: var(--success); }
+.text-rose    { color: var(--danger); }
+.text-indigo  { color: var(--warning); }
+
+/* ----------------------- 6. Command cards (Park / Find) ------------------- */
+.action-command-center {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+
+.command-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.command-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--space-4);
+}
+
+.command-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.command-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+}
+
+.park-badge {
+  color: var(--success);
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.find-badge {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.algo-indicator {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.linear-tag {
+  color: var(--text-secondary);
+  background: var(--bg-tint);
+  border-color: var(--border);
+}
+
+.binary-tag {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.command-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  flex: 1;
+}
+
+.command-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 60ch;
+}
+
+/* ------------------------- 7. Inputs + hero buttons ---------------------- */
+.hero-input-wrap {
+  display: flex;
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+.input-field-container {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 17px;
+  line-height: 1;
+  color: var(--text-placeholder);
+  filter: grayscale(30%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px 12px 44px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--bg-input);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  text-transform: uppercase; /* visual only; JS keeps raw value */
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.hero-input::placeholder {
+  color: var(--text-placeholder);
+  opacity: 0.75;
+  text-transform: none;
+  font-weight: 400;
+}
+
+.hero-input:hover { border-color: #9CA3AF; }
+
+.hero-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--bg-input-focus);
+  box-shadow: var(--ring-focus);
+}
+
+/* Hero CTAs — Park AND Find share the ONE indigo accent */
+.btn-hero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  color: #FFFFFF;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-control);
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.btn-hero svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+.btn-hero:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-hero:active {
+  background: var(--accent-active);
+  border-color: var(--accent-active);
+  transform: translateY(1px);
+}
+
+.btn-hero:focus-visible {
+  box-shadow: var(--ring-focus);
+  border-color: var(--accent);
+}
+
+/* ------------------------- 8. Sub buttons / queue bar --------------------- */
+.secondary-queue-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.btn-sub {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-secondary);
+  background: var(--bg-panel);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.btn-sub:hover {
+  background: var(--bg-tint);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.btn-sub:active { transform: translateY(1px); }
+
+.btn-enqueue span::first-letter { color: var(--accent); }
+
+.inline-queue-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--warning);
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.inline-queue-pill strong { font-weight: 700; }
+
+/* --------------------------- 9. Alert banners ---------------------------- */
+.alert-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: 76px; /* uniform height so success/error swaps never shift layout */
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  background: var(--bg-panel);
+}
+
+.alert-success {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.alert-target {
+  background: var(--info-bg);
+  border-color: var(--info-border);
+}
+
+/* Error state injected by the logic layer */
+.alert-error {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+.alert-icon-box {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-inner);
+  background: var(--success);
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.alert-error .alert-icon-box { background: var(--danger); }
+
+.alert-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.alert-heading {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.alert-error .alert-heading { color: var(--danger); }
+
+.alert-message {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.alert-dismiss {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text-muted);
+  border-radius: var(--radius-control);
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.alert-dismiss:hover {
+  color: var(--text-primary);
+  background: rgba(17, 24, 39, 0.06);
+}
+
+/* Search-result (target) banner specifics */
+.target-glow-icon {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  line-height: 1;
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  border-radius: var(--radius-inner);
+  filter: grayscale(20%);
+}
+
+.target-pre-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--info);
+  line-height: 1.4;
+}
+
+.target-exact-text {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--info);
+}
+
+.target-meta-details {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.target-meta-details strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.target-action-col {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.btn-checkout-prominent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 20px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: #FFFFFF;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-control);
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.btn-checkout-prominent:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-checkout-prominent:active {
+  background: var(--accent-active);
+  border-color: var(--accent-active);
+  transform: translateY(1px);
+}
+
+.btn-checkout-prominent:focus-visible { box-shadow: var(--ring-focus); }
+
+.search-hint-box {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.hint-bullet {
+  color: var(--accent);
+  font-weight: 700;
+  line-height: 1.55;
+  flex: 0 0 auto;
+}
+
+/* ---------------------- 10. Main dashboard workspace ---------------------- */
+.main-dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.visualizer-section { min-width: 0; }
+
+.side-info-section {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Solid white panels — no glassmorphism */
+.glass-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-5);
+}
+
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--space-4);
+}
+
+.panel-header-left {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.panel-icon-wrap {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-inner);
+  color: var(--accent);
+}
+
+.panel-subtitle {
+  margin-top: var(--space-1);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* ------------------------- 11. Floor pill tabs --------------------------- */
+.floor-selector-pills {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: 4px;
+  background: var(--bg-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+
+.floor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-muted);
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.floor-pill:hover {
+  color: var(--text-secondary);
+  background: #E8EDF3;
+}
+
+.floor-pill.active {
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.pill-number {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  padding: 2px 6px;
+  line-height: 1.4;
+}
+
+/* ------------------------- 12. Floor summary + legend --------------------- */
+.floor-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+.active-floor-badge-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.current-floor-display {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.floor-count-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-muted);
+  background: var(--bg-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+
+.status-legend-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legend-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  flex: 0 0 auto;
+}
+
+.vacant-box {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.occupied-box {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+.targeted-box {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.legend-text {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+/* ------------------------- 13. Slot grid cells ---------------------------- */
+.floor-grid-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  min-height: 172px; /* stable space for the dynamic 4x2 matrix */
+}
+
+.slot-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  aspect-ratio: 1 / 0.72;
+  min-height: 64px;
+  padding: var(--space-2);
+  background: var(--bg-panel-raised);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-inner);
+  text-align: center;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.slot-sec {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+.slot-id {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.slot-plate {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.4;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Vacant — calm green fill, static (not clickable for parking) */
+.slot-cell.is-vacant {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.slot-cell.is-vacant .slot-id {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.slot-cell.is-vacant .slot-plate { color: #065F46; }
+
+/* Occupied — muted red fill, clickable, hover is the only feedback */
+.slot-cell.is-occupied {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  cursor: pointer;
+}
+
+.slot-cell.is-occupied .slot-id {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.slot-cell.is-occupied .slot-plate {
+  color: #991B1B;
+  font-weight: 600;
+}
+
+.slot-cell.is-occupied:hover {
+  border-color: var(--danger);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Targeted — the found-car highlight, regardless of occupancy */
+.slot-cell.is-targeted {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  box-shadow: var(--ring-focus);
+  transition: outline-color 200ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+
+.slot-cell.is-targeted .slot-id { color: var(--accent); }
+.slot-cell.is-targeted .slot-plate { color: var(--accent-active); }
+
+.grid-interaction-guide {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.guide-icon {
+  flex: 0 0 auto;
+  font-size: 15px;
+  line-height: 1.55;
+  filter: grayscale(40%);
+}
+
+.grid-interaction-guide strong { color: var(--text-primary); }
+
+.highlight-red {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* ---------------------- 14. Side panels (compact cards) ------------------- */
+.queue-panel,
+.table-panel,
+.console-panel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.panel-header-compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.title-with-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.queue-icon-badge,
+.table-icon-badge {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border);
+  filter: grayscale(25%);
+}
+
+.queue-icon-badge {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+}
+
+.table-icon-badge {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.queue-count-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--warning);
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+
+.sorted-count-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+
+.panel-body-compact {
+  padding: var(--space-4) 20px 20px;
+}
+
+/* Queue chips — horizontal FIFO flow */
+.queue-visual-track {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-height: 64px; /* stable space for the dynamic chip list */
+}
+
+/* Small arrow separators between chips, muted gray */
+.queue-chip + .queue-chip::before {
+  content: "\2192";
+  color: var(--text-placeholder);
+  font-size: 13px;
+  font-weight: 600;
+  margin-right: var(--space-2);
+  align-self: center;
+}
+
+.queue-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--bg-panel);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px 6px 6px;
+  line-height: 1.4;
+}
+
+.queue-pos {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--warning);
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  border-radius: var(--radius-pill);
+}
+
+.queue-plate {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.queue-empty-message {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg-tint);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-inner);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ------------------------- 15. Registry table ---------------------------- */
+.table-micro-desc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.table-scroll-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  min-height: 120px; /* stable space while rows are dynamic */
+}
+
+.next-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  background: var(--bg-panel);
+}
+
+.next-table thead th {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--bg-tint);
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.next-table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.next-table tbody tr:last-child td { border-bottom: none; }
+
+.next-table tbody tr { transition: background-color 160ms ease; }
+
+.next-table tbody tr:hover { background: var(--bg-app); }
+
+.next-table tbody td:first-child {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.table-plate {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  background: var(--bg-tint);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 8px;
+  text-transform: uppercase;
+}
+
+.table-empty-row {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 20px 12px;
+}
+
+/* Small accent text-button for "Direct Action" column */
+.btn-locate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-control);
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.btn-locate:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+/* ------------------------- 16. Terminal console --------------------------- */
+.console-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.terminal-dots {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.dot-red { background: #F87171; }
+.dot-yellow { background: #FBBF24; }
+.dot-green { background: #34D399; }
+
+.console-heading {
+  margin-left: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+.btn-clear-console {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-muted);
+  padding: 8px 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.btn-clear-console:hover {
+  color: var(--text-primary);
+  background: var(--bg-tint);
+  border-color: var(--border);
+}
+
+/* The one dark surface: a professional dark-slate inset terminal */
+.terminal-screen {
+  margin: 0 20px 20px;
+  padding: var(--space-4);
+  background: var(--bg-console);
+  border: 1px solid #1F2937;
+  border-radius: var(--radius-inner);
+  min-height: 220px;
+  max-height: 320px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  scrollbar-width: thin;
+  scrollbar-color: #374151 transparent;
+}
+
+.terminal-screen::-webkit-scrollbar { width: 8px; }
+.terminal-screen::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 4px;
+}
+
+.log-row {
+  margin: 0 0 2px;
+  color: var(--text-on-dark);
+  word-break: break-word;
+}
+
+.log-row.sys  { color: var(--text-console-dim); }
+.log-row.info { color: var(--text-on-dark); }
+.log-row.ok   { color: #6EE7B7; }
+.log-row.err  { color: #FCA5A5; }
+.log-row.warn { color: #FCD34D; }
+
+/* ------------------------------ 17. Modal -------------------------------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  background: var(--bg-modal-backdrop);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: var(--space-5);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-modal);
+  animation: modal-in 180ms ease-out;
+}
+
+@keyframes modal-in {
+  from { transform: scale(0.97); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--space-4);
+}
+
+.modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Plain tinted icon tile, no glow */
+.modal-icon-glow {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  line-height: 1;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-inner);
+  filter: grayscale(25%);
+}
+
+.modal-subtitle {
+  margin-top: var(--space-1);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.modal-close {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--text-muted);
+  border-radius: var(--radius-control);
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.modal-close:hover {
+  color: var(--text-primary);
+  background: var(--bg-tint);
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.modal-slot-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--bg-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+}
+
+.modal-slot-id {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.modal-slot-status {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--danger);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+
+.modal-details-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-row:last-child { border-bottom: none; }
+
+.detail-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  flex: 0 0 auto;
+}
+
+.detail-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+/* Plain ink mono value — no glow */
+.text-glow {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.modal-prompt {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.modal-prompt strong { color: var(--text-primary); }
+
+.modal-footer {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.btn-modal-cancel {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-secondary);
+  background: var(--bg-panel);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.btn-modal-cancel:hover {
+  background: var(--bg-tint);
+  color: var(--text-primary);
+}
+
+.btn-modal-vacate {
+  flex: 1.4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  color: #FFFFFF;
+  background: var(--danger);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-control);
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.btn-modal-vacate:hover {
+  background: #B91C1C;
+  border-color: #B91C1C;
+}
+
+.btn-modal-vacate:active { transform: translateY(1px); }
+
+.btn-modal-vacate:focus-visible { box-shadow: var(--ring-focus); }
+
+/* ------------------------------ 18. Footer ------------------------------- */
+.app-footer {
+  border-top: 1px solid var(--border);
+  padding: var(--space-5) 0 var(--space-6);
+  margin-top: var(--space-1);
+}
+
+.footer-content p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.footer-content strong {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* --------------------------- 19. Responsive ------------------------------ */
+@media (max-width: 1100px) {
+  .action-command-center { grid-template-columns: 1fr; }
+  .main-dashboard-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 1024px) {
+  .metrics-ribbon { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 720px) {
+  .app-wrapper { padding: var(--space-4) var(--space-4) 0; gap: var(--space-4); }
+
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-4);
+  }
+
+  .student-profile-chip { align-self: flex-start; }
+
+  .hero-input-wrap { flex-direction: column; }
+  .btn-hero { width: 100%; }
+
+  .panel-header { flex-direction: column; align-items: stretch; }
+  .floor-selector-pills { align-self: flex-start; flex-wrap: wrap; }
+
+  .floor-summary-bar { flex-direction: column; align-items: flex-start; }
+
+  .alert-banner { flex-wrap: wrap; }
+  .target-action-col { width: 100%; }
+  .btn-checkout-prominent { width: 100%; }
+
+  .modal-footer { flex-direction: column; }
+}
+
+@media (max-width: 640px) {
+  .metrics-ribbon { grid-template-columns: 1fr; }
+  .floor-grid-matrix { grid-template-columns: repeat(2, 1fr); }
+  .slot-cell { aspect-ratio: 1 / 0.62; }
+  .modal-card { padding: var(--space-4); }
+}
+
+/* ----------------------- 20. Reduced motion ------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
+}
+
+/* ----------------- 21. Component variant hooks ---------------------------
+   These six modifier classes are co-applied with their base component
+   classes in the markup (e.g. class="btn-hero btn-park-massive"). Per the
+   spec they intentionally share the base appearance — both hero CTAs use
+   the ONE indigo accent, and park/find cards share one card treatment —
+   so these hooks carry no visual overrides. They are stable extension
+   points for future theming, declared explicitly rather than omitted. */
+.btn-park-massive,
+.btn-find-massive,
+.btn-process,
+.park-command-card,
+.find-command-card,
+.metric-capacity {
+  /* Inherits .btn-hero / .btn-sub / .command-card / .metric-card verbatim. */
+}
+
+/* ------------- 22. Blue base boxes (metric + command cards) --------------- */
+/* Signature boxes: deep blue base, white text. Data panels stay light. */
+
+.metric-card {
+  background: #1D4ED8;
+  border-color: #1E40AF;
+  color: #FFFFFF;
+}
+
+.metric-card .metric-icon,
+.metric-available .metric-icon,
+.metric-occupied .metric-icon,
+.metric-queue .metric-icon {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+}
+
+.metric-card .metric-label { color: #BFDBFE; }
+.metric-card .metric-value { color: #FFFFFF; }
+.metric-card .metric-sub { color: #BFDBFE; }
+
+/* Light tints so the status numbers stay readable on blue */
+.metric-card .text-emerald { color: #A7F3D0; }
+.metric-card .text-rose { color: #FECACA; }
+.metric-card .text-indigo { color: #E0E7FF; }
+
+.command-card {
+  background: #1E40AF;
+  border-color: #1E40AF;
+  color: #FFFFFF;
+}
+
+.command-card h2 { color: #FFFFFF; }
+
+.command-card-header { border-bottom-color: rgba(255, 255, 255, 0.18); }
+
+.command-card .command-badge,
+.command-card .park-badge,
+.command-card .find-badge {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+}
+
+.command-card .algo-indicator,
+.command-card .linear-tag,
+.command-card .binary-tag {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #DBEAFE;
+}
+
+.command-card .command-desc { color: #DBEAFE; }
+
+/* Inputs stay white for readability, with a brighter border on blue */
+.command-card .hero-input { border-color: rgba(255, 255, 255, 0.55); }
+.command-card .hero-input:hover { border-color: #FFFFFF; }
+.command-card .hero-input:focus {
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+/* Hero CTAs invert on blue: white button, blue text */
+.command-card .btn-hero {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #1D4ED8;
+}
+.command-card .btn-hero:hover { background: #EFF6FF; border-color: #EFF6FF; }
+.command-card .btn-hero:active { background: #DBEAFE; border-color: #DBEAFE; }
+.command-card .btn-hero:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+  border-color: #FFFFFF;
+}
+
+.command-card .btn-sub {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+}
+.command-card .btn-sub:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+.command-card .btn-enqueue span::first-letter { color: #FFFFFF; }
+
+.command-card .inline-queue-pill {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+}
+
+.command-card .search-hint-box {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #DBEAFE;
+}
+.command-card .hint-bullet { color: #FFFFFF; }
+
+/* Checkout button inverts like the hero CTAs (it sits on a light banner) */
+.command-card .btn-checkout-prominent {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #1D4ED8;
+}
+.command-card .btn-checkout-prominent:hover { background: #EFF6FF; border-color: #EFF6FF; }
+.command-card .btn-checkout-prominent:active { background: #DBEAFE; border-color: #DBEAFE; }
+
+/* ------------------------- 22b. Challan / Violation System ----------------
+   Reuses the blue theme + muted semantic status colors (warning amber for
+   unpaid fines, green for clean/settled, blue for paid). No glows/gradients. */
+
+/* Challan status banner inside the Locate Vehicle card */
+.challan-status-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  background: var(--bg-panel);
+}
+
+.challan-icon {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  line-height: 1;
+  border-radius: var(--radius-inner);
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  filter: grayscale(20%);
+}
+
+.challan-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.challan-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.challan-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.challan-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.challan-detail {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.challan-detail strong { color: var(--text-primary); font-weight: 700; }
+
+/* clear / no-violation (green) */
+.challan-clear { background: var(--success-bg); border-color: var(--success-border); }
+.challan-clear .challan-icon { background: var(--success-bg); border-color: var(--success-border); }
+.challan-clear .challan-badge { color: var(--success); background: var(--success-bg); border-color: var(--success-border); }
+
+/* pending / unpaid (amber) */
+.challan-pending { background: var(--warning-bg); border-color: var(--warning-border); }
+.challan-pending .challan-icon { background: var(--warning-bg); border-color: var(--warning-border); }
+.challan-pending .challan-badge { color: var(--warning); background: var(--warning-bg); border-color: var(--warning-border); }
+
+/* paid / settled (blue) */
+.challan-paid { background: var(--info-bg); border-color: var(--info-border); }
+.challan-paid .challan-icon { background: var(--info-bg); border-color: var(--info-border); }
+.challan-paid .challan-badge { color: var(--info); background: var(--info-bg); border-color: var(--info-border); }
+
+/* Challan Registry side panel */
+.challan-icon-badge {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--warning-border);
+  background: var(--warning-bg);
+  filter: grayscale(25%);
+}
+
+.challan-count-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--warning);
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+
+.challan-table .challan-fine {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--warning);
+}
+
+.challan-status-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.challan-status-pill.unpaid {
+  color: var(--warning);
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+}
+.challan-status-pill.paid {
+  color: var(--success);
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.btn-pay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: #FFFFFF;
+  background: var(--warning);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-control);
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+.btn-pay:hover { background: #92400E; border-color: #92400E; }
+.btn-pay:active { transform: translateY(1px); }
+.btn-pay:focus-visible { box-shadow: var(--ring-focus); }
+
+.challan-settled {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--success);
+}
+
+/* Modal: parking-status select + dynamic note */
+.modal-parking-status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.parking-status-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.parking-status-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-input);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-control);
+}
+.parking-status-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--ring-focus);
+}
+
+.modal-note {
+  font-size: 13px;
+  line-height: 1.55;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border);
+  background: var(--bg-tint);
+  color: var(--text-muted);
+}
+.modal-note-warn {
+  color: var(--warning);
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  font-weight: 600;
+}
+
+.btn-modal-challan {
+  flex: 1.1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  color: #FFFFFF;
+  background: var(--warning);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-control);
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+.btn-modal-challan:hover { background: #92400E; border-color: #92400E; }
+.btn-modal-challan:active { transform: translateY(1px); }
+.btn-modal-challan:focus-visible { box-shadow: var(--ring-focus); }
+
+@media (max-width: 720px) {
+  .challan-table thead th:nth-child(2),
+  .challan-table tbody td:nth-child(2) { display: none; }
+}
+
+/* ------------------------- 22c. Challan command card ------------------------- */
+.challan-badge {
+  color: var(--warning);
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+}
+/* On the blue command-card base: invert to white-on-blue like the other badges */
+.command-card .challan-badge {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FDE68A;
+}
+
+.challan-card-body {
+  display: grid;
+  grid-template-columns: 1.5fr 1.2fr auto;
+  gap: var(--space-4);
+  align-items: end;
+  flex: 1;
+}
+
+.challan-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.challan-field-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #BFDBFE;
+  line-height: 1.4;
+}
+
+.challan-field .input-icon { color: #BFDBFE; }
+/* Plate input keeps the default white-background look of the other hero
+   inputs (dark text on white) — only the border/badge are tinted on blue. */
+
+.challan-select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 40px 12px 16px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--bg-input);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-radius: var(--radius-control);
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231D4ED8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.challan-select option { color: var(--text-primary); background: #FFFFFF; }
+.challan-select:hover { border-color: #FFFFFF; }
+.challan-select:focus {
+  outline: none;
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+.challan-issue-result {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: 76px;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  background: var(--bg-panel);
+}
+.challan-issue-result.success {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+.challan-issue-result.success .alert-icon-box { background: var(--success); }
+.challan-issue-result.error {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+.challan-issue-result.error .alert-icon-box { background: var(--danger); }
+
+.challan-fine-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 13px;
+  font-weight: 600;
+  color: #FDE68A;
+  line-height: 1.5;
+}
+.challan-fine-note strong {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* Mobile: stack the picker fields; on very small screens stack everything */
+@media (max-width: 1100px) {
+  .challan-card-body { grid-template-columns: 1fr 1fr; }
+  .challan-card-body .challan-field-via { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .challan-card-body { grid-template-columns: 1fr; }
+  .challan-card-body .challan-field-via { grid-column: auto; }
+}
+
+/* ----------------------- 23. Visibility utility -------------------------- */
+/* Defined last so it reliably hides every component above. */
+.hidden { display: none; }
+
+</style>
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Top Navigation / Premium Navbar -->
+        <header class="navbar">
+            <div class="nav-brand">
+                <div class="brand-logo-glow">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="18" rx="5"></rect>
+                        <path d="M9 17V7h4.5a3 3 0 0 1 0 6H9"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <div class="title-row">
+                        <h1>Smart Parking Slot Finder</h1>
+                        <span class="live-status-pill"><span class="status-dot"></span> System Live</span>
+                    </div>
+                    <p class="brand-sub">Autonomous 2D-Grid Allocation &bull; O(log N) Binary Search Vehicle Locator</p>
+                </div>
+            </div>
+
+            <div class="student-profile-chip">
+                <div class="avatar-glow">SK</div>
+                <div class="student-info">
+                    <span class="student-name">Muhammad Sufyan Raza Khan</span>
+                    <span class="student-creds">Roll: <strong>25BSCS022</strong> &bull; Section <strong>A (25)</strong></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Top Metrics Ribbon (Queue renamed clearly to 'Waiting Line (Queue)') -->
+        <section class="metrics-ribbon">
+            <div class="metric-card metric-capacity">
+                <div class="metric-icon">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M3 9h18M9 21V9"></path></svg>
+                </div>
+                <div class="metric-details">
+                    <span class="metric-label">Total Capacity</span>
+                    <span class="metric-value" id="totalCapacity">24</span>
+                    <span class="metric-sub">3 Floors &times; 8 Slots</span>
+                </div>
+            </div>
+
+            <div class="metric-card metric-available">
+                <div class="metric-icon">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </div>
+                <div class="metric-details">
+                    <span class="metric-label">Available Slots</span>
+                    <span class="metric-value text-emerald" id="availableSlots">24</span>
+                    <span class="metric-sub" id="vacantPercent">100% Vacant</span>
+                </div>
+            </div>
+
+            <div class="metric-card metric-occupied">
+                <div class="metric-icon">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                </div>
+                <div class="metric-details">
+                    <span class="metric-label">Occupied Slots</span>
+                    <span class="metric-value text-rose" id="occupiedSlots">0</span>
+                    <span class="metric-sub" id="occupiedPercent">0% Filled</span>
+                </div>
+            </div>
+
+            <div class="metric-card metric-queue">
+                <div class="metric-icon">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </div>
+                <div class="metric-details">
+                    <span class="metric-label">Waiting Line (Queue)</span>
+                    <span class="metric-value text-indigo" id="queueCount">0</span>
+                    <span class="metric-sub" id="queueStatusText">Gate Clear</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             HIGH-PROMINENCE ACTION BAR: PARK CAR & FIND CAR SIDE-BY-SIDE AT TOP
+             ==================================================================== -->
+        <section class="action-command-center">
+            <!-- Left Command: Park Car (Arrival) -->
+            <div class="command-card park-command-card">
+                <div class="command-card-header">
+                    <div class="command-title-group">
+                        <span class="command-badge park-badge">ARRIVAL GATE</span>
+                        <h2>Park Vehicle</h2>
+                    </div>
+                    <span class="algo-indicator linear-tag">Linear Search (2D Grid)</span>
+                </div>
+
+                <div class="command-card-body">
+                    <p class="command-desc">Enter vehicle plate number. The system scans the 2D floor grid sequentially to allocate the nearest empty parking bay.</p>
+                    
+                    <div class="hero-input-wrap">
+                        <div class="input-field-container">
+                            <span class="input-icon">🚘</span>
+                            <input type="text" id="carNumberInput" class="hero-input" placeholder="e.g. KHI-4589 or LEA-102" maxlength="12" autocomplete="off" spellcheck="false">
+                        </div>
+                        <button id="btnParkDirect" class="btn-hero btn-park-massive">
+                            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                            <span>Park Car</span>
+                        </button>
+                    </div>
+
+                    <div class="secondary-queue-bar">
+                        <button id="btnEnqueue" class="btn-sub btn-enqueue">
+                            <span>+ Put in Waiting Line</span>
+                        </button>
+                        <button id="btnProcessQueue" class="btn-sub btn-process">
+                            <span>Process Next Car in Line</span>
+                        </button>
+                        <div class="inline-queue-pill" id="inlineQueuePill">
+                            Line: <strong id="inlineQueueCount">0 cars</strong>
+                        </div>
+                    </div>
+
+                    <!-- Instant Allocation Result Alert -->
+                    <div id="allocationBanner" class="alert-banner alert-success hidden">
+                        <div class="alert-icon-box">✓</div>
+                        <div class="alert-content">
+                            <div class="alert-heading" id="allocTitle">Slot Allocated Successfully!</div>
+                            <div class="alert-message" id="allocDesc">Your vehicle is parked at B section first floor (Slot B-1).</div>
+                        </div>
+                        <button class="alert-dismiss" onclick="document.getElementById('allocationBanner').classList.add('hidden')">&times;</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Command: Find Car (Departure) - Prominently Displayed at Top! -->
+            <div class="command-card find-command-card">
+                <div class="command-card-header">
+                    <div class="command-title-group">
+                        <span class="command-badge find-badge">DEPARTURE SEARCH</span>
+                        <h2>Locate Vehicle</h2>
+                    </div>
+                    <span class="algo-indicator binary-tag">Binary Search: O(log N)</span>
+                </div>
+
+                <div class="command-card-body">
+                    <p class="command-desc">Looking for your car? Enter your car number to locate its exact section and floor instantly via binary search.</p>
+                    
+                    <div class="hero-input-wrap">
+                        <div class="input-field-container">
+                            <span class="input-icon">🔍</span>
+                            <input type="text" id="searchCarInput" class="hero-input" placeholder="Enter parked car number..." maxlength="12" autocomplete="off" spellcheck="false">
+                        </div>
+                        <button id="btnFindCar" class="btn-hero btn-find-massive">
+                            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <span>Find Car</span>
+                        </button>
+                    </div>
+
+                    <!-- High-Visibility Departure Output Banner -->
+                    <div id="searchOutputBanner" class="alert-banner alert-target hidden">
+                        <div class="target-glow-icon">📍</div>
+                        <div class="alert-content">
+                            <span class="target-pre-label">SYSTEM LOCATION RESULT:</span>
+                            <div class="target-exact-text" id="exactOutputText">
+                                Your vehicle is there at B section second floor
+                            </div>
+                            <div class="target-meta-details" id="searchMetaText">
+                                Slot ID: <strong>B-2</strong> &bull; Floor: <strong>Second Floor</strong> &bull; Comparisons: <strong>2</strong>
+                            </div>
+                        </div>
+                        <div class="target-action-col">
+                            <button id="btnCheckout" class="btn-checkout-prominent">
+                                <span>Checkout / Free Slot</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search Error Banner: shown inside this card when a plate is not found -->
+                    <div id="searchErrorBanner" class="alert-banner alert-error hidden">
+                        <div class="alert-icon-box">!</div>
+                        <div class="alert-content">
+                            <div class="alert-heading" id="searchErrorTitle">Vehicle Not Found</div>
+                            <div class="alert-message" id="searchErrorDesc">No vehicle with plate QWE-0234 is currently parked.</div>
+                        </div>
+                        <button class="alert-dismiss" onclick="document.getElementById('searchErrorBanner').classList.add('hidden')">&times;</button>
+                    </div>
+
+                    <!-- Challan / Violation status for the located vehicle -->
+                    <div id="challanBanner" class="challan-status-banner challan-clear hidden">
+                        <div class="challan-icon">&#9888;&#65039;</div>
+                        <div class="challan-content">
+                            <div class="challan-title-row">
+                                <span class="challan-title" id="challanViolation">No parking violation recorded</span>
+                                <span class="challan-badge" id="challanStatusBadge">NO VIOLATION</span>
+                            </div>
+                            <div class="challan-detail" id="challanDetail">The vehicle is parked in compliance. No challan required.</div>
+                        </div>
+                    </div>
+
+                    <!-- Placeholder hint when no active search -->
+                    <div id="searchHintBox" class="search-hint-box">
+                        <span class="hint-bullet">&bull;</span>
+                        <span>Type any parked car plate (or click any occupied slot on the grid below) to locate and checkout instantly.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Full-width Challan command: issue a violation challan for any vehicle -->
+            <div class="command-card challan-command-card" style="grid-column: 1 / -1;">
+                <div class="command-card-header">
+                    <div class="command-title-group">
+                        <span class="command-badge challan-badge">CHALLAN SYSTEM</span>
+                        <h2>Issue Parking Challan</h2>
+                    </div>
+                    <span class="algo-indicator linear-tag">Violation Registry &middot; Fine Log</span>
+                </div>
+
+                <div class="challan-card-body">
+                    <div class="challan-field">
+                        <span class="challan-field-label">Vehicle Plate Number</span>
+                        <div class="input-field-container">
+                            <span class="input-icon">&#9888;&#65039;</span>
+                            <input type="text" id="challanPlateInput" class="hero-input" placeholder="e.g. KHI-4589" maxlength="12" autocomplete="off" spellcheck="false">
+                        </div>
+                    </div>
+                    <div class="challan-field">
+                        <span class="challan-field-label">Violation Reason</span>
+                        <select id="challanViolationSelect" class="challan-select">
+                            <option value="wrong-parking">Wrong parking — Rs 300</option>
+                            <option value="blocked-lane">Blocked a traffic lane — Rs 600</option>
+                            <option value="double-parking">Double parking — Rs 500</option>
+                            <option value="overtime">Overstay / overtime — Rs 200</option>
+                            <option value="emergency-lane">Emergency lane violation — Rs 1500</option>
+                        </select>
+                    </div>
+                    <div class="challan-field challan-field-via">
+                        <button id="btnIssueChallan" class="btn-hero">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M7 7V4h10v3"></path></svg>
+                            <span>Issue Challan</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="challan-fine-note" id="challanFineNote">
+                    <span>&#9888;&#65039;</span>
+                    <span>Wrong parking — <strong>Rs 300</strong> fine will be recorded in the Challan Registry (Unpaid).</span>
+                </div>
+
+                <!-- Issue result alert -->
+                <div id="challanIssueBanner" class="challan-issue-result success hidden">
+                    <div class="alert-icon-box">&#10003;</div>
+                    <div class="alert-content">
+                        <div class="alert-heading" id="challanIssueTitle">Challan Issued!</div>
+                        <div class="alert-message" id="challanIssueDesc">CHL-0004 for KHI-4589 (Wrong parking, Rs 300) added to the registry.</div>
+                    </div>
+                    <button class="alert-dismiss" onclick="document.getElementById('challanIssueBanner').classList.add('hidden')">&times;</button>
+                </div>
+
+                <div class="search-hint-box">
+                    <span class="hint-bullet">&bull;</span>
+                    <span>Works for any vehicle — parked or not. If the vehicle is currently parked, the challan is linked to its slot; otherwise it is recorded against the plate only. Checkouts also auto-issue a challan when a violation is selected.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             MAIN WORKSPACE: 2D GRID VISUALIZER & SYSTEM DASHBOARD
+             ==================================================================== -->
+        <main class="main-dashboard-grid">
+            <!-- Left: 2D Parking Matrix Layout -->
+            <section class="visualizer-section">
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <div class="panel-header-left">
+                            <div class="panel-icon-wrap">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                            </div>
+                            <div>
+                                <h3>2D Parking Grid Visualizer</h3>
+                                <p class="panel-subtitle">Multi-floor spatial matrix. Click any occupied slot to vacate/checkout directly.</p>
+                            </div>
+                        </div>
+
+                        <!-- Floor Level Tabs -->
+                        <div class="floor-selector-pills" id="floorTabs">
+                            <button class="floor-pill active" data-floor="0">
+                                <span class="pill-number">F0</span> Ground Floor
+                            </button>
+                            <button class="floor-pill" data-floor="1">
+                                <span class="pill-number">F1</span> First Floor
+                            </button>
+                            <button class="floor-pill" data-floor="2">
+                                <span class="pill-number">F2</span> Second Floor
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Legend & Floor Summary Bar -->
+                    <div class="floor-summary-bar">
+                        <div class="active-floor-badge-group">
+                            <span class="current-floor-display" id="activeFloorTitle">Ground Floor</span>
+                            <span class="floor-count-pill" id="activeFloorPill">8 Slots (8 Vacant)</span>
+                        </div>
+
+                        <!-- Fixed, High-Clarity Visual Legend -->
+                        <div class="status-legend-bar">
+                            <div class="legend-item">
+                                <span class="legend-box vacant-box"></span>
+                                <span class="legend-text">Available (Empty)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-box occupied-box"></span>
+                                <span class="legend-text">Occupied (Click to Vacate)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-box targeted-box"></span>
+                                <span class="legend-text">Targeted Slot (Search Result)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2D Grid Cells Display -->
+                    <div class="floor-grid-matrix" id="floorGridDisplay">
+                        <!-- Dynamically populated by script.js -->
+                    </div>
+
+                    <!-- Quick Guidance Notice -->
+                    <div class="grid-interaction-guide">
+                        <span class="guide-icon">💡</span>
+                        <span><strong>Direct Grid Checkout:</strong> Click on any <span class="highlight-red">Occupied (Red)</span> slot above to immediately open the one-click checkout modal and free the slot.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right: Supporting Panels (Waiting Line Queue & Sorted Registry Table) -->
+            <section class="side-info-section">
+                <!-- Waiting Line (FIFO Queue Card) -->
+                <div class="glass-panel queue-panel">
+                    <div class="panel-header-compact">
+                        <div class="title-with-badge">
+                            <span class="queue-icon-badge">🚗</span>
+                            <h4>Waiting Line (FIFO Queue)</h4>
+                        </div>
+                        <span class="queue-count-badge" id="queueBadge">0 in Line</span>
+                    </div>
+                    <div class="panel-body-compact">
+                        <div class="queue-visual-track" id="queueList">
+                            <span class="queue-empty-message">No cars currently in the waiting line.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sorted Vehicle Array (Binary Search Index Table) -->
+                <div class="glass-panel table-panel">
+                    <div class="panel-header-compact">
+                        <div class="title-with-badge">
+                            <span class="table-icon-badge">⚡</span>
+                            <h4>Sorted Registry (Binary Search Index)</h4>
+                        </div>
+                        <span class="sorted-count-badge" id="sortedCountBadge">0 Cars</span>
+                    </div>
+                    <div class="panel-body-compact">
+                        <p class="table-micro-desc">Maintained in sorted alphabetical order by car plate number for rapid O(log N) binary search lookup.</p>
+                        <div class="table-scroll-wrap">
+                            <table class="next-table">
+                                <thead>
+                                    <tr>
+                                        <th>Idx</th>
+                                        <th>Car Number</th>
+                                        <th>Location</th>
+                                        <th>Slot</th>
+                                        <th>Direct Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sortedTableBody">
+                                    <tr>
+                                        <td colspan="5" class="table-empty-row">No vehicles parked yet.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Challan / Violation Registry -->
+                <div class="glass-panel challan-panel">
+                    <div class="panel-header-compact">
+                        <div class="title-with-badge">
+                            <span class="challan-icon-badge">&#9888;&#65039;</span>
+                            <h4>Challan / Violation Registry</h4>
+                        </div>
+                        <span class="challan-count-badge" id="challanCountBadge">0 unpaid</span>
+                    </div>
+                    <div class="panel-body-compact">
+                        <p class="table-micro-desc">Parking violations and issued challans. Search a car above to see its challan status, and settle unpaid fines here.</p>
+                        <div class="table-scroll-wrap">
+                            <table class="next-table challan-table">
+                                <thead>
+                                    <tr>
+                                        <th>Challan</th>
+                                        <th>Car</th>
+                                        <th>Violation</th>
+                                        <th>Fine</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="challanTableBody">
+                                    <tr><td colspan="6" class="table-empty-row">No challans issued yet.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Algorithm Console / Execution Tracer -->
+                <div class="glass-panel console-panel">
+                    <div class="console-header">
+                        <div class="terminal-dots">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                            <span class="console-heading">DSA Execution Trace</span>
+                        </div>
+                        <button id="btnClearLogs" class="btn-clear-console">Clear Log</button>
+                    </div>
+                    <div class="terminal-screen" id="logConsole">
+                        <div class="log-row sys">[INIT] Smart Parking Slot Finder Pro Max loaded.</div>
+                        <div class="log-row sys">[2D GRID] 3 Floors &times; 8 Slots initialized.</div>
+                        <div class="log-row sys">[DSA READY] FIFO Queue, Linear Search, and Binary Search active.</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ====================================================================
+             DIRECT GRID CHECKOUT MODAL (POPUP DIALOG)
+             ==================================================================== -->
+        <div id="checkoutModal" class="modal-backdrop hidden">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <div class="modal-title-group">
+                        <div class="modal-icon-glow">🚗</div>
+                        <div>
+                            <h3 id="modalTitle">Vehicle Checkout</h3>
+                            <p class="modal-subtitle">Direct Grid Management</p>
+                        </div>
+                    </div>
+                    <button id="modalCloseBtn" class="modal-close">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="modal-slot-display">
+                        <span class="modal-slot-id" id="modalSlotId">B-2</span>
+                        <span class="modal-slot-status">Currently Occupied</span>
+                    </div>
+
+                    <div class="modal-details-grid">
+                        <div class="detail-row">
+                            <span class="detail-label">Car Plate Number:</span>
+                            <span class="detail-value text-glow" id="modalCarNumber">ABC-1234</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Assigned Location:</span>
+                            <span class="detail-value" id="modalLocation">B section second floor</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Entry Timestamp:</span>
+                            <span class="detail-value" id="modalEntryTime">10:45:20 AM</span>
+                        </div>
+                    </div>
+
+                    <p class="modal-prompt">Select the parking status. If a violation is chosen, its challan is <strong>issued automatically in the same checkout</strong> and logged to the registry, then the slot is freed.</p>
+
+                    <div class="modal-parking-status">
+                        <label class="parking-status-label" for="modalParkingStatus">Parking Status — a violation auto-issues its challan at checkout</label>
+                        <select id="modalParkingStatus" class="parking-status-select">
+                            <option value="no-violation">No violation (clean parking)</option>
+                            <option value="wrong-parking">Wrong parking</option>
+                            <option value="blocked-lane">Blocked a traffic lane</option>
+                            <option value="double-parking">Double parking</option>
+                            <option value="overtime">Overtime / overstay</option>
+                            <option value="emergency-lane">Emergency lane violation</option>
+                        </select>
+                        <p id="modalChallanNote" class="modal-note">No violation selected &mdash; the slot will be freed with no challan.</p>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button id="modalCancelBtn" class="btn-modal-cancel">Keep Parked</button>
+                    <button id="modalConfirmBtn" class="btn-modal-vacate">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+                        <span>Vacate &amp; Checkout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modern Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <p>Smart Parking Slot Finder &bull; Data Structures &amp; Algorithms Project &bull; Developed by <strong>Muhammad Sufyan Raza Khan</strong> (Roll: <strong>25BSCS022</strong>, Section <strong>A</strong>)</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Core Script -->
+    <script>
+/* ============================================================================
+   Smart Parking Slot Finder — Application Logic
+   ----------------------------------------------------------------------------
+   Pure behavior layer. No styling decisions are made here — a separate CSS
+   theme owns all visuals. This file only toggles state classes that the
+   theme styles, and it must define slot-cell class names exactly as the
+   theme contract specifies:
+       <button class="slot-cell is-vacant|is-occupied|is-targeted">
+           <span class="slot-sec">B</span>
+           <span class="slot-id">B-1</span>
+           <span class="slot-plate">KHI-4589</span>
+       </button>
+   ============================================================================ */
+(function () {
+    'use strict';
+
+    /* ------------------------------------------------------------------
+       1. CONSTANTS
+       ------------------------------------------------------------------ */
+    var FLOORS = 3;
+    var SLOTS_PER_FLOOR = 8;
+    var SECTIONS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']; // one per slot
+    var TOTAL_CAPACITY = FLOORS * SLOTS_PER_FLOOR;           // 24
+
+    var FLOOR_NAMES = ['Ground Floor', 'First Floor', 'Second Floor'];
+    var FLOOR_SHORT = ['ground', 'first', 'second']; // for location sentences
+
+    // --- Challan / violation system ---
+    var CHALLAN_TYPES = {
+        'wrong-parking':    { violation: 'Wrong Parking',            fine: 300 },
+        'blocked-lane':     { violation: 'Blocked Traffic Lane',     fine: 600 },
+        'double-parking':   { violation: 'Double Parking',           fine: 500 },
+        'overtime':         { violation: 'Overstay / Overtime',      fine: 200 },
+        'emergency-lane':   { violation: 'Emergency Lane Violation', fine: 1500 }
+    };
+
+    /* ------------------------------------------------------------------
+       2. DATA MODEL
+       ------------------------------------------------------------------ */
+    // grid[f][s] = { occupied, plate, entryTime }
+    var grid = [];
+    // FIFO waiting line of plates
+    var queue = [];
+    // Sorted registry (by plate, case-insensitive): { plate, floor, slot, section, entryTime }
+    var registry = [];
+    // Result of the last successful findCar (for the Checkout button)
+    var lastFound = null;
+    // Currently highlighted search target: { floor, s } | null
+    var target = null;
+    // Floor currently shown in the visualizer
+    var activeFloor = 0;
+    // Slot pending confirmation inside the checkout modal: { floor, s } | null
+    var modalTarget = null;
+    // Challan / violation records (newest first): { id, plate, violation, fine, slot, location, date, status }
+    var challans = [];
+    var nextChallanNumber = 1;
+    var challansUnpaid = 0;
+    // Challan for the currently searched-for vehicle, if any
+    var lastFoundChallan = null;
+
+    /* ------------------------------------------------------------------
+       3. DOM HELPERS
+       ------------------------------------------------------------------ */
+    function $(id) {
+        return document.getElementById(id);
+    }
+
+    function slotId(section, floor) {
+        return section + '-' + (floor + 1); // e.g. "B-1"
+    }
+
+    function locationSentence(section, floor) {
+        return section + ' section ' + FLOOR_SHORT[floor] + ' floor'; // "B section first floor"
+    }
+
+    function nowTime() {
+        return new Date().toLocaleTimeString();
+    }
+
+    /* ------------------------------------------------------------------
+       4. ALERT BANNER (allocationBanner) — success / error states
+       ------------------------------------------------------------------ */
+    function showBanner(mode, title, message) {
+        // mode: 'success' | 'error' — used by the Park Vehicle card
+        var banner = $('allocationBanner');
+        banner.classList.remove('hidden', 'alert-success', 'alert-error');
+        banner.classList.add(mode === 'error' ? 'alert-error' : 'alert-success');
+        banner.querySelector('.alert-icon-box').textContent = mode === 'error' ? '!' : '✓';
+        $('allocTitle').textContent = title;
+        $('allocDesc').textContent = message;
+    }
+
+    function showSearchError(title, message) {
+        // Search errors appear inside the Locate Vehicle card (where the search
+        // happened), never up in the Park card. Any stale success result is
+        // cleared first so both banners can never show at once, the grid is
+        // re-rendered so a previous targeted highlight is removed, and the
+        // Park card's banner is dismissed so only one message is visible.
+        clearSearchResult();
+        renderAll();
+        $('allocationBanner').classList.add('hidden');
+        $('searchErrorTitle').textContent = title;
+        $('searchErrorDesc').textContent = message;
+        $('searchErrorBanner').classList.remove('hidden');
+    }
+
+    /* ------------------------------------------------------------------
+       5. EXECUTION TRACE LOG
+       ------------------------------------------------------------------ */
+    // type: 'sys' | 'ok' | 'err' | 'info'
+    function log(type, msg) {
+        var consoleEl = $('logConsole');
+        var row = document.createElement('div');
+        row.className = 'log-row ' + type;
+        row.textContent = msg;
+        consoleEl.appendChild(row);
+        consoleEl.scrollTop = consoleEl.scrollHeight;
+    }
+
+    /* ------------------------------------------------------------------
+       6. REGISTRY (sorted array of parked vehicles)
+       ------------------------------------------------------------------ */
+    function findParkedIndex(plate) {
+        // Case-insensitive linear lookup used for duplicate checks
+        var key = plate.toUpperCase();
+        for (var i = 0; i < registry.length; i++) {
+            if (registry[i].plate.toUpperCase() === key) return i;
+        }
+        return -1;
+    }
+
+    function insertSorted(entry) {
+        // Insertion sort step: keep registry sorted by plate (case-insensitive)
+        var key = entry.plate.toUpperCase();
+        var i = 0;
+        while (i < registry.length && registry[i].plate.toUpperCase() < key) i++;
+        registry.splice(i, 0, entry);
+    }
+
+    /* ------------------------------------------------------------------
+       7. CORE: LINEAR-SEARCH PARKING (2D grid scan)
+       ------------------------------------------------------------------ */
+    // Scans floors 0→2, slots 0→7 for the first vacant cell.
+    // Returns { floor, s, section, id, entryTime } on success, null when full.
+    function allocateSlot(plate) {
+        log('info', "[LINEAR SEARCH] Scanning 2D grid for '" + plate + "'...");
+        for (var f = 0; f < FLOORS; f++) {
+            for (var s = 0; s < SLOTS_PER_FLOOR; s++) {
+                if (!grid[f][s].occupied) {
+                    var section = SECTIONS[s];
+                    var entryTime = nowTime();
+                    grid[f][s].occupied = true;
+                    grid[f][s].plate = plate;
+                    grid[f][s].entryTime = entryTime;
+                    insertSorted({
+                        plate: plate,
+                        floor: f,
+                        slot: s,
+                        section: section,
+                        entryTime: entryTime
+                    });
+                    log('ok', "[LINEAR SEARCH] First vacant cell found at grid[" + f + "][" + s + "] -> Slot " + slotId(section, f));
+                    return { floor: f, s: s, section: section, id: slotId(section, f), entryTime: entryTime };
+                }
+            }
+        }
+        log('err', "[LINEAR SEARCH] Grid scan complete — no vacant slot. Parking is FULL.");
+        return null;
+    }
+
+    /* ------------------------------------------------------------------
+       8. PARK CAR (public action from the input)
+       ------------------------------------------------------------------ */
+    function parkCar(rawPlate) {
+        var plate = (rawPlate || '').trim().toUpperCase();
+
+        // --- validation ---
+        if (!plate) {
+            showBanner('error', 'Invalid Input', 'Please enter a vehicle plate number before parking.');
+            log('err', '[PARK] Rejected: empty plate number.');
+            return;
+        }
+        var dup = findParkedIndex(plate);
+        if (dup !== -1) {
+            var e = registry[dup];
+            showBanner('error', 'Already Parked', 'Vehicle ' + plate + ' is already parked at ' + locationSentence(e.section, e.floor) + ' (Slot ' + slotId(e.section, e.floor) + ').');
+            log('err', "[PARK] Rejected: '" + plate + "' is already parked at Slot " + slotId(e.section, e.floor) + '.');
+            return;
+        }
+
+        // --- allocate ---
+        var result = allocateSlot(plate);
+        if (!result) {
+            // Lot full → auto-enqueue (FIFO)
+            queue.push(plate);
+            renderAll();
+            showBanner('error', 'Parking Full', 'No vacant slots. Vehicle ' + plate + ' was added to the waiting line (position ' + queue.length + ').');
+            log('info', "[QUEUE] Enqueued '" + plate + "' (position " + queue.length + ') — parking full.');
+            return;
+        }
+
+        // --- success ---
+        renderAll();
+        showBanner('success', 'Slot Allocated Successfully!',
+            'Your vehicle is parked at ' + locationSentence(result.section, result.floor) + ' (Slot ' + result.id + ').');
+        log('ok', "[PARK] '" + plate + "' parked at Slot " + result.id + ' (' + locationSentence(result.section, result.floor) + ').');
+    }
+
+    /* ------------------------------------------------------------------
+       9. WAITING LINE (FIFO QUEUE)
+       ------------------------------------------------------------------ */
+    function enqueue(rawPlate) {
+        var plate = (rawPlate || '').trim().toUpperCase();
+
+        if (!plate) {
+            showBanner('error', 'Invalid Input', 'Please enter a vehicle plate number to add to the waiting line.');
+            log('err', '[QUEUE] Enqueue rejected: empty plate number.');
+            return;
+        }
+        if (findParkedIndex(plate) !== -1) {
+            showBanner('error', 'Already Parked', 'Vehicle ' + plate + ' is already parked — it cannot join the waiting line.');
+            log('err', "[QUEUE] Enqueue rejected: '" + plate + "' is already parked.");
+            return;
+        }
+        var alreadyQueued = queue.some(function (p) { return p.toUpperCase() === plate; });
+        if (alreadyQueued) {
+            showBanner('error', 'Already in Line', 'Vehicle ' + plate + ' is already waiting in the line.');
+            log('err', "[QUEUE] Enqueue rejected: '" + plate + "' is already in the line.");
+            return;
+        }
+
+        queue.push(plate);
+        renderAll();
+        log('info', "[QUEUE] Enqueued '" + plate + "' (position " + queue.length + ').');
+    }
+
+    function processQueue() {
+        if (queue.length === 0) {
+            $('queueStatusText').textContent = 'Gate Clear';
+            log('info', '[QUEUE] Process requested — the waiting line is empty.');
+            return;
+        }
+
+        var plate = queue.shift();
+        log('info', "[QUEUE] Dequeued '" + plate + "' — attempting to park...");
+
+        var result = allocateSlot(plate);
+        if (!result) {
+            // Still full → put it back at the FRONT of the line
+            queue.unshift(plate);
+            renderAll();
+            showBanner('error', 'Still Full', 'Parking is still full. Vehicle ' + plate + ' was returned to the front of the waiting line.');
+            log('err', "[QUEUE] Parking still full — '" + plate + "' returned to front of line.");
+            return;
+        }
+
+        renderAll();
+        showBanner('success', 'Next Car Parked!',
+            plate + ' from the waiting line is parked at ' + locationSentence(result.section, result.floor) + ' (Slot ' + result.id + ').');
+        log('ok', "[QUEUE] '" + plate + "' parked from waiting line at Slot " + result.id + '.');
+    }
+
+    /* ------------------------------------------------------------------
+       10. BINARY SEARCH — LOCATE VEHICLE
+       ------------------------------------------------------------------ */
+    function findCar(rawPlate) {
+        var plate = (rawPlate || '').trim().toUpperCase();
+
+        // A new search starts clean: dismiss the Park card's banner so search
+        // results never compete with an older park message.
+        $('allocationBanner').classList.add('hidden');
+
+        if (!plate) {
+            showSearchError('Invalid Input', 'Please enter a parked car number to locate.');
+            log('err', '[SEARCH] Rejected: empty plate number.');
+            return;
+        }
+        if (registry.length === 0) {
+            showSearchError('Vehicle Not Found', 'No vehicle with plate ' + plate + ' is currently parked.');
+            log('err', "[BINARY SEARCH] Registry empty — '" + plate + "' cannot be found.");
+            return;
+        }
+
+        log('info', "[BINARY SEARCH] Looking up '" + plate + "' in sorted registry (n=" + registry.length + ')...');
+        var lo = 0, hi = registry.length - 1, comparisons = 0, found = null;
+
+        while (lo <= hi) {
+            var mid = Math.floor((lo + hi) / 2);
+            var midPlate = registry[mid].plate.toUpperCase();
+            comparisons++;
+            log('info', "[BINARY SEARCH] lo=" + lo + " hi=" + hi + " mid=" + mid + " compare '" + plate + "' vs '" + midPlate + "'");
+
+            if (midPlate === plate) { found = registry[mid]; break; }
+            else if (midPlate < plate) lo = mid + 1;
+            else hi = mid - 1;
+        }
+
+        if (!found) {
+            var cmpText = comparisons === 1 ? '1 comparison' : comparisons + ' comparisons';
+            showSearchError('Vehicle Not Found',
+                'No vehicle with plate ' + plate + ' is currently parked. (' + cmpText + ')');
+            log('err', "[BINARY SEARCH] '" + plate + "' NOT FOUND after " + cmpText + '.');
+            return;
+        }
+
+        // --- success: surface the result ---
+        lastFound = found;
+        target = { floor: found.floor, s: found.slot };
+        activeFloor = found.floor;
+        $('searchErrorBanner').classList.add('hidden');
+        showChallanStatus(found, plate);
+
+        $('exactOutputText').textContent =
+            'Your vehicle is there at ' + locationSentence(found.section, found.floor);
+        $('searchMetaText').innerHTML =
+            'Slot ID: <strong>' + slotId(found.section, found.floor) + '</strong> &bull; ' +
+            'Floor: <strong>' + FLOOR_NAMES[found.floor] + '</strong> &bull; ' +
+            'Comparisons: <strong>' + comparisons + '</strong>';
+
+        $('searchOutputBanner').classList.remove('hidden');
+        $('searchHintBox').classList.add('hidden');
+
+        log('ok', "[BINARY SEARCH] '" + plate + "' FOUND at Slot " + slotId(found.section, found.floor) +
+            ' (' + locationSentence(found.section, found.floor) + ') in ' + comparisons + ' comparisons.');
+
+        setActiveFloorPill(activeFloor);
+        renderAll();
+    }
+
+    function clearSearchResult() {
+        lastFound = null;
+        target = null;
+        lastFoundChallan = null;
+        $('searchOutputBanner').classList.add('hidden');
+        $('challanBanner').classList.add('hidden');
+        $('searchHintBox').classList.remove('hidden');
+    }
+
+    /* ------------------------------------------------------------------
+       11. CHECKOUT / VACATE
+       ------------------------------------------------------------------ */
+    function openCheckoutModal(floor, s) {
+        var cell = grid[floor][s];
+        if (!cell.occupied) return;
+        var section = SECTIONS[s];
+
+        modalTarget = { floor: floor, s: s };
+        $('modalSlotId').textContent = slotId(section, floor);
+        $('modalCarNumber').textContent = cell.plate;
+        $('modalLocation').textContent = locationSentence(section, floor);
+        $('modalEntryTime').textContent = cell.entryTime || '—';
+        // Reset the parking-status choice to clean for every new checkout
+        $('modalParkingStatus').value = 'no-violation';
+        $('modalChallanNote').textContent = 'No violation selected \u2014 the slot will be freed with no challan.';
+        $('modalChallanNote').className = 'modal-note';
+        $('checkoutModal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+        modalTarget = null;
+        $('checkoutModal').classList.add('hidden');
+    }
+
+    function vacateSlot(floor, s, forceStatus) {
+        var cell = grid[floor][s];
+        if (!cell.occupied) return;
+
+        var plate = cell.plate;
+        var section = SECTIONS[s];
+        var id = slotId(section, floor);
+
+        // Free the 2D grid cell
+        cell.occupied = false;
+        cell.plate = '';
+        cell.entryTime = null;
+
+        // Remove from the sorted registry
+        var idx = findParkedIndex(plate);
+        if (idx !== -1) registry.splice(idx, 1);
+
+        // If this was the highlighted search target, clear the result banner
+        if (target && target.floor === floor && target.s === s) {
+            clearSearchResult();
+        }
+
+        // Checkout auto-issues the challan when a violation was selected
+        var parkStatus = forceStatus || $('modalParkingStatus').value;
+        var autoChallan = issueChallanForPlate(plate, parkStatus, locationSentence(section, floor), slotId(section, floor));
+
+        renderAll();
+
+        log('ok', "[CHECKOUT] '" + plate + "' checked out from Slot " + id + ' — slot restored to Available.');
+        if (autoChallan) {
+            log('warn', '[CHECKOUT] Challan ' + autoChallan.id + ' auto-issued for "' + plate + '" (' + autoChallan.violation + ', ' + autoChallan.fine + ' fine).');
+        }
+    }
+
+    /* ------------------------------------------------------------------
+       11b. CHALLAN / VIOLATION SYSTEM
+       ------------------------------------------------------------------ */
+    function getChallanForPlate(plate) {
+        var key = plate.toUpperCase();
+        for (var i = 0; i < challans.length; i++) {
+            if (challans[i].plate.toUpperCase() === key) return challans[i];
+        }
+        return null;
+    }
+
+    // Show the challan situation for a located vehicle in the Find card.
+    function showChallanStatus(found, plate) {
+        var banner = $('challanBanner');
+        var c = getChallanForPlate(plate);
+        if (c) {
+            lastFoundChallan = c;
+            banner.className = 'challan-status-banner ' + (c.status === 'Unpaid' ? 'challan-pending' : 'challan-paid');
+            banner.querySelector('.challan-icon').textContent = c.status === 'Unpaid' ? '⚠' : '✔';
+            $('challanStatusBadge').textContent = c.status === 'Unpaid' ? 'CHALLAN PENDING' : 'CHALLAN PAID';
+            $('challanViolation').textContent = c.violation + ' — ' + c.fine + ' fine ' + c.status.toLowerCase();
+            $('challanDetail').innerHTML =
+                'Challan No: <strong>' + c.id + '</strong> &bull; Issued: <strong>' + c.date +
+                '</strong> &bull; Slot: <strong>' + c.slot + '</strong> &bull; ' +
+                'Settle it in the Challan Registry.';
+        } else {
+            lastFoundChallan = null;
+            banner.className = 'challan-status-banner challan-clear';
+            banner.querySelector('.challan-icon').textContent = '✓';
+            $('challanStatusBadge').textContent = 'NO VIOLATION';
+            $('challanViolation').textContent = 'No parking violation recorded for ' + plate;
+            $('challanDetail').textContent =
+                'The vehicle is parked in compliance. No challan required at checkout.';
+        }
+        banner.classList.remove('hidden');
+    }
+
+    // Issue a challan for a plate. Used by the checkout flow (linked slot given)
+    // and by the standalone Challan Search bar (auto-detects the parked slot).
+    // parkStatus: a CHALLAN_TYPES key or 'no-violation'. Returns the record or null.
+    function issueChallanForPlate(plate, parkStatus, locationText, slot) {
+        if (!parkStatus || parkStatus === 'no-violation') {
+            log('info', '[CHALLAN] "' + plate + '" — no violation selected, no challan issued.');
+            return null;
+        }
+        var def = CHALLAN_TYPES[parkStatus];
+        if (!def) return null;
+
+        var linked = false;
+        if (slot === undefined || slot === null || slot === '') {
+            // Standalone issue: link to the live slot if this plate is currently parked
+            var idx = findParkedIndex(plate);
+            if (idx !== -1) {
+                var e = registry[idx];
+                slot = slotId(e.section, e.floor);
+                locationText = locationSentence(e.section, e.floor);
+                linked = true;
+            } else {
+                slot = '—';
+                locationText = 'Not currently parked';
+            }
+        }
+
+        var id = 'CHL-' + ('0000' + nextChallanNumber).slice(-4);
+        nextChallanNumber++;
+        var ch = {
+            id: id, plate: plate, violation: def.violation, fine: def.fine,
+            slot: slot, location: locationText, date: nowTime(), status: 'Unpaid'
+        };
+        challans.unshift(ch);
+        challansUnpaid++;
+        log('warn', '[CHALLAN] "' + plate + '" — ' + def.violation + (linked ? ' at Slot ' + slot : ' (plate only)') + ': challan ' + id + ' issued, ' + def.fine + ' fine.');
+        return ch;
+    }
+
+    // Standalone Challan Search bar: plate + violation reason -> issue challan
+    function issueChallanFromSearch() {
+        var plate = $('challanPlateInput').value.trim().toUpperCase();
+        if (!plate) {
+            showChallanIssueResult(false, 'Enter a plate number', 'Please enter the vehicle plate number to issue a challan.');
+            log('err', '[CHALLAN] Issue rejected: empty plate number.');
+            return;
+        }
+        var reason = $('challanViolationSelect').value;
+        var ch = issueChallanForPlate(plate, reason);
+        if (ch) {
+            showChallanIssueResult(true, 'Challan ' + ch.id + ' issued!',
+                ch.plate + ' — ' + ch.violation + ' · ' + ch.fine + ' fine recorded in the Challan Registry' +
+                (ch.slot !== '—' ? ' at Slot ' + ch.slot + '' : '') + '. Pay it from the registry panel.');
+            $('challanPlateInput').value = '';
+            renderAll(); // refresh the Challan Registry table + unpaid badge immediately
+        } else {
+            showChallanIssueResult(false, 'Invalid Violation', 'Selected violation reason is not recognized.');
+        }
+    }
+
+    function showChallanIssueResult(ok, title, desc) {
+        var banner = $('challanIssueBanner');
+        banner.className = 'challan-issue-result ' + (ok ? 'success' : 'error');
+        banner.querySelector('.alert-icon-box').textContent = ok ? '\u2713' : '!';
+        $('challanIssueTitle').textContent = title;
+        $('challanIssueDesc').textContent = desc;
+        banner.classList.remove('hidden');
+    }
+
+    function payChallan(id) {
+        for (var i = 0; i < challans.length; i++) {
+            if (challans[i].id === id) {
+                if (challans[i].status === 'Unpaid') {
+                    challans[i].status = 'Paid';
+                    challansUnpaid--;
+                }
+                log('ok', '[CHALLAN] "' + id + '" settled — ' + challans[i].fine + ' fine paid.');
+                renderAll();
+                return;
+            }
+        }
+    }
+
+    function renderChallanTable() {
+        var tbody = $('challanTableBody');
+        tbody.innerHTML = '';
+
+        var unpaid = 0;
+        for (var i = 0; i < challans.length; i++) if (challans[i].status === 'Unpaid') unpaid++;
+        $('challanCountBadge').textContent = unpaid + (unpaid === 1 ? ' unpaid' : ' unpaid');
+
+        if (challans.length === 0) {
+            var tr0 = document.createElement('tr');
+            var td0 = document.createElement('td');
+            td0.setAttribute('colspan', '6');
+            td0.className = 'table-empty-row';
+            td0.textContent = 'No challans issued yet.';
+            tr0.appendChild(td0);
+            tbody.appendChild(tr0);
+            return;
+        }
+
+        for (var j = 0; j < challans.length; j++) {
+            var c = challans[j];
+            var row = document.createElement('tr');
+
+            var noTd = document.createElement('td');
+            noTd.textContent = c.id;
+            row.appendChild(noTd);
+
+            var carTd = document.createElement('td');
+            var code = document.createElement('code');
+            code.className = 'table-plate';
+            code.textContent = c.plate;
+            carTd.appendChild(code);
+            row.appendChild(carTd);
+
+            var vioTd = document.createElement('td');
+            vioTd.textContent = c.violation;
+            row.appendChild(vioTd);
+
+            var fineTd = document.createElement('td');
+            fineTd.className = 'challan-fine';
+            fineTd.textContent = c.fine;
+            row.appendChild(fineTd);
+
+            var stTd = document.createElement('td');
+            var pill = document.createElement('span');
+            pill.className = 'challan-status-pill ' + (c.status === 'Paid' ? 'paid' : 'unpaid');
+            pill.textContent = c.status;
+            stTd.appendChild(pill);
+            row.appendChild(stTd);
+
+            var actTd = document.createElement('td');
+            if (c.status === 'Unpaid') {
+                var payBtn = document.createElement('button');
+                payBtn.type = 'button';
+                payBtn.className = 'btn-pay';
+                payBtn.setAttribute('data-id', c.id);
+                payBtn.textContent = 'Pay';
+                actTd.appendChild(payBtn);
+            } else {
+                var ok = document.createElement('span');
+                ok.className = 'challan-settled';
+                ok.textContent = 'Settled';
+                actTd.appendChild(ok);
+            }
+            row.appendChild(actTd);
+
+            tbody.appendChild(row);
+        }
+    }
+
+    // Sample records so the registry is not empty on load.
+    function seedChallans() {
+        challans = [
+            { id: 'CHL-0001', plate: 'KHI-4589', violation: 'Double Parking',           fine: 500,  slot: 'C-2', location: 'C section first floor',   date: 'Yesterday, 5:40 PM', status: 'Paid' },
+            { id: 'CHL-0002', plate: 'ISB-9021', violation: 'Overstay / Overtime',      fine: 200,  slot: 'F-1', location: 'F section ground floor',  date: 'Today, 9:12 AM',     status: 'Unpaid' },
+            { id: 'CHL-0003', plate: 'LDA-1100', violation: 'Emergency Lane Violation', fine: 1500, slot: 'H-2', location: 'H section second floor',  date: 'Today, 11:05 AM',    status: 'Unpaid' }
+        ];
+        nextChallanNumber = 4;
+        challansUnpaid = 2;
+    }
+
+    /* ------------------------------------------------------------------
+       12. RENDERERS
+       ------------------------------------------------------------------ */
+    function occupiedCount() {
+        var n = 0;
+        for (var f = 0; f < FLOORS; f++) {
+            for (var s = 0; s < SLOTS_PER_FLOOR; s++) {
+                if (grid[f][s].occupied) n++;
+            }
+        }
+        return n;
+    }
+
+    function renderMetrics() {
+        var occ = occupiedCount();
+        var avail = TOTAL_CAPACITY - occ;
+
+        $('availableSlots').textContent = avail;
+        $('occupiedSlots').textContent = occ;
+        $('vacantPercent').textContent = Math.round((avail / TOTAL_CAPACITY) * 100) + '% Vacant';
+        $('occupiedPercent').textContent = Math.round((occ / TOTAL_CAPACITY) * 100) + '% Filled';
+        $('queueCount').textContent = queue.length;
+        $('queueStatusText').textContent = queue.length === 0 ? 'Gate Clear' : queue.length + ' Waiting';
+
+        var q = queue.length;
+        $('inlineQueueCount').textContent = q + (q === 1 ? ' car' : ' cars');
+        $('queueBadge').textContent = q + (q === 1 ? ' in Line' : ' in Line');
+    }
+
+    function setActiveFloorPill(floor) {
+        var pills = $('floorTabs').querySelectorAll('.floor-pill');
+        for (var i = 0; i < pills.length; i++) {
+            var isActive = parseInt(pills[i].getAttribute('data-floor'), 10) === floor;
+            if (isActive) pills[i].classList.add('active');
+            else pills[i].classList.remove('active');
+        }
+    }
+
+    function renderGrid() {
+        var display = $('floorGridDisplay');
+        display.innerHTML = '';
+
+        var vacantOnFloor = 0;
+        for (var s = 0; s < SLOTS_PER_FLOOR; s++) {
+            var cell = grid[activeFloor][s];
+            var section = SECTIONS[s];
+            if (!cell.occupied) vacantOnFloor++;
+
+            // THEME CONTRACT: exact class names the CSS theme styles
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            var cls = 'slot-cell ' + (cell.occupied ? 'is-occupied' : 'is-vacant');
+            if (target && target.floor === activeFloor && target.s === s) {
+                cls += ' is-targeted';
+            }
+            btn.className = cls;
+            btn.setAttribute('data-floor', activeFloor);
+            btn.setAttribute('data-slot', s);
+
+            var secSpan = document.createElement('span');
+            secSpan.className = 'slot-sec';
+            secSpan.textContent = section;
+
+            var idSpan = document.createElement('span');
+            idSpan.className = 'slot-id';
+            idSpan.textContent = slotId(section, activeFloor);
+
+            var plateSpan = document.createElement('span');
+            plateSpan.className = 'slot-plate';
+            plateSpan.textContent = cell.occupied ? cell.plate : 'Empty';
+
+            btn.appendChild(secSpan);
+            btn.appendChild(idSpan);
+            btn.appendChild(plateSpan);
+            display.appendChild(btn);
+        }
+
+        $('activeFloorTitle').textContent = FLOOR_NAMES[activeFloor];
+        $('activeFloorPill').textContent =
+            SLOTS_PER_FLOOR + ' Slots (' + vacantOnFloor + ' Vacant)';
+    }
+
+    function renderQueue() {
+        var list = $('queueList');
+        list.innerHTML = '';
+
+        if (queue.length === 0) {
+            var empty = document.createElement('span');
+            empty.className = 'queue-empty-message';
+            empty.textContent = 'No cars currently in the waiting line.';
+            list.appendChild(empty);
+            return;
+        }
+
+        for (var i = 0; i < queue.length; i++) {
+            var chip = document.createElement('div');
+            chip.className = 'queue-chip';
+
+            var pos = document.createElement('span');
+            pos.className = 'queue-pos';
+            pos.textContent = (i + 1);
+
+            var plate = document.createElement('span');
+            plate.className = 'queue-plate';
+            plate.textContent = queue[i];
+
+            chip.appendChild(pos);
+            chip.appendChild(plate);
+            list.appendChild(chip);
+        }
+    }
+
+    function renderTable() {
+        var tbody = $('sortedTableBody');
+        tbody.innerHTML = '';
+
+        var n = registry.length;
+        $('sortedCountBadge').textContent = n + (n === 1 ? ' Car' : ' Cars');
+
+        if (n === 0) {
+            var tr = document.createElement('tr');
+            var td = document.createElement('td');
+            td.setAttribute('colspan', '5');
+            td.className = 'table-empty-row';
+            td.textContent = 'No vehicles parked yet.';
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+            return;
+        }
+
+        for (var i = 0; i < n; i++) {
+            var e = registry[i];
+            var row = document.createElement('tr');
+
+            var idxTd = document.createElement('td');
+            idxTd.textContent = i;
+
+            var plateTd = document.createElement('td');
+            var plateCode = document.createElement('code');
+            plateCode.className = 'table-plate';
+            plateCode.textContent = e.plate;
+            plateTd.appendChild(plateCode);
+
+            var locTd = document.createElement('td');
+            locTd.textContent = locationSentence(e.section, e.floor);
+
+            var slotTd = document.createElement('td');
+            slotTd.textContent = slotId(e.section, e.floor);
+
+            var actTd = document.createElement('td');
+            var locateBtn = document.createElement('button');
+            locateBtn.type = 'button';
+            locateBtn.className = 'btn-locate';
+            locateBtn.setAttribute('data-plate', e.plate);
+            locateBtn.textContent = 'Locate';
+            actTd.appendChild(locateBtn);
+
+            row.appendChild(idxTd);
+            row.appendChild(plateTd);
+            row.appendChild(locTd);
+            row.appendChild(slotTd);
+            row.appendChild(actTd);
+            tbody.appendChild(row);
+        }
+    }
+
+    function renderAll() {
+        renderMetrics();
+        renderGrid();
+        renderQueue();
+        renderTable();
+        renderChallanTable();
+    }
+
+    /* ------------------------------------------------------------------
+       13. EVENTS
+       ------------------------------------------------------------------ */
+    function wireEvents() {
+        // --- Park: button + Enter ---
+        $('btnParkDirect').addEventListener('click', function () {
+            parkCar($('carNumberInput').value);
+            $('carNumberInput').value = '';
+            $('carNumberInput').focus();
+        });
+        $('carNumberInput').addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter') {
+                parkCar($('carNumberInput').value);
+                $('carNumberInput').value = '';
+            }
+        });
+
+        // --- Queue actions ---
+        $('btnEnqueue').addEventListener('click', function () {
+            enqueue($('carNumberInput').value);
+            $('carNumberInput').value = '';
+        });
+        $('btnProcessQueue').addEventListener('click', processQueue);
+
+        // --- Find: button + Enter ---
+        $('btnFindCar').addEventListener('click', function () {
+            findCar($('searchCarInput').value);
+        });
+        $('searchCarInput').addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter') findCar($('searchCarInput').value);
+        });
+
+        // --- Floor tabs ---
+        $('floorTabs').addEventListener('click', function (ev) {
+            var pill = ev.target.closest('.floor-pill');
+            if (!pill) return;
+            activeFloor = parseInt(pill.getAttribute('data-floor'), 10);
+            setActiveFloorPill(activeFloor);
+            renderGrid();
+            log('info', '[VIEW] Switched to ' + FLOOR_NAMES[activeFloor] + '.');
+        });
+
+        // --- Grid clicks (event delegation) ---
+        $('floorGridDisplay').addEventListener('click', function (ev) {
+            var cellBtn = ev.target.closest('.slot-cell');
+            if (!cellBtn) return;
+            var floor = parseInt(cellBtn.getAttribute('data-floor'), 10);
+            var s = parseInt(cellBtn.getAttribute('data-slot'), 10);
+
+            if (grid[floor][s].occupied) {
+                openCheckoutModal(floor, s); // occupied → one-click checkout modal
+            } else {
+                var section = SECTIONS[s];
+                log('info', '[GRID] Slot ' + slotId(section, floor) + ' is available — enter a plate above to park.');
+            }
+        });
+
+        // --- Sorted registry "Locate" buttons (event delegation) ---
+        $('sortedTableBody').addEventListener('click', function (ev) {
+            var btn = ev.target.closest('.btn-locate');
+            if (!btn) return;
+            $('searchCarInput').value = btn.getAttribute('data-plate');
+            findCar(btn.getAttribute('data-plate'));
+        });
+
+        // --- Modal: confirm / cancel / close / backdrop / Escape ---
+        // "Vacate & Checkout" = single step: free the slot AND auto-issue the
+        // selected violation's challan (or a clean checkout when 'no-violation')
+        $('modalConfirmBtn').addEventListener('click', function () {
+            if (modalTarget) vacateSlot(modalTarget.floor, modalTarget.s);
+            closeCheckoutModal();
+        });
+        $('modalCancelBtn').addEventListener('click', closeCheckoutModal);
+        $('modalCloseBtn').addEventListener('click', closeCheckoutModal);
+        $('checkoutModal').addEventListener('click', function (ev) {
+            if (ev.target === $('checkoutModal')) closeCheckoutModal(); // backdrop click
+        });
+        document.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Escape' && !$('checkoutModal').classList.contains('hidden')) {
+                closeCheckoutModal();
+            }
+        });
+
+        // --- Modal: parking-status select drives the live note ---
+        $('modalParkingStatus').addEventListener('change', function () {
+            var v = this.value;
+            var note = $('modalChallanNote');
+            if (v === 'no-violation') {
+                note.textContent = 'No violation selected \u2014 the slot will be freed with no challan.';
+                note.className = 'modal-note';
+            } else {
+                var d = CHALLAN_TYPES[v];
+                note.textContent = 'A challan will be auto-issued with this checkout: ' + d.violation + ' \u2014 ' + d.fine + ' fine.';
+                note.className = 'modal-note modal-note-warn';
+            }
+        });
+
+        // --- Challan command card: issue + Enter + live fine note ---
+        $('btnIssueChallan').addEventListener('click', issueChallanFromSearch);
+        $('challanPlateInput').addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter') issueChallanFromSearch();
+        });
+        $('challanViolationSelect').addEventListener('change', function () {
+            var d = CHALLAN_TYPES[this.value];
+            var note = $('challanFineNote');
+            if (d) note.querySelector('span:last-child').textContent =
+                d.violation + ' — ' + d.fine + ' fine will be recorded in the Challan Registry (Unpaid).';
+        });
+
+        // --- Challan registry: Pay buttons (event delegation) ---
+        $('challanTableBody').addEventListener('click', function (ev) {
+            var btn = ev.target.closest('.btn-pay');
+            if (!btn) return;
+            payChallan(btn.getAttribute('data-id'));
+        });
+
+        // --- Checkout button on the search result banner ---
+        $('btnCheckout').addEventListener('click', function () {
+            if (!lastFound) {
+                log('err', '[CHECKOUT] No vehicle selected — locate a vehicle first.');
+                return;
+            }
+            openCheckoutModal(lastFound.floor, lastFound.slot);
+        });
+
+        // --- Clear console ---
+        $('btnClearLogs').addEventListener('click', function () {
+            $('logConsole').innerHTML = '';
+            log('sys', '[LOG] Console cleared.');
+        });
+    }
+
+    /* ------------------------------------------------------------------
+       14. INIT
+       ------------------------------------------------------------------ */
+    function init() {
+        // Build the 3×8 grid, all vacant
+        for (var f = 0; f < FLOORS; f++) {
+            grid[f] = [];
+            for (var s = 0; s < SLOTS_PER_FLOOR; s++) {
+                grid[f][s] = { occupied: false, plate: '', entryTime: null };
+            }
+        }
+
+        seedChallans();
+        wireEvents();
+        setActiveFloorPill(0);
+        renderAll();
+
+        // NOTE: the 3 INIT trace lines below already exist verbatim in the
+        // HTML markup — they are intentionally NOT re-logged here.
+        //   [INIT] Smart Parking Slot Finder Pro Max loaded.
+        //   [2D GRID] 3 Floors × 8 Slots initialized.
+        //   [DSA READY] FIFO Queue, Linear Search, and Binary Search active.
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+})();
+
+</script>
+</body>
+</html>
